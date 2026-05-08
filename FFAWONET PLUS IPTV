@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FFAWONET PLUS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      background: #050816;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: 800;
+      color: #ffd700;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+    .hero {
+      min-height: 100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.72)),
+      url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=1600&auto=format&fit=crop') center/cover;
+      display: flex;
+      align-items: center;
+      padding: 120px 7% 60px;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .hero h1 {
+      font-size: 74px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: #ffd700;
+    }
+
+    .hero p {
+      font-size: 19px;
+      line-height: 1.8;
+      color: #ddd;
+      margin-bottom: 35px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 34px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .primary {
+      background: #ffd700;
+      color: black;
+    }
+
+    .secondary {
+      border: 2px solid white;
+      color: white;
+    }
+
+    .btn:hover {
+      transform: translateY(-5px);
+    }
+
+    section {
+      padding: 90px 7%;
+    }
+
+    .section-title {
+      margin-bottom: 50px;
+      text-align: center;
+    }
+
+    .section-title h2 {
+      font-size: 48px;
+      margin-bottom: 10px;
+      color: #ffd700;
+    }
+
+    .section-title p {
+      color: #ccc;
+      font-size: 17px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      position: relative;
+      height: 340px;
+      border-radius: 24px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: 0.4s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.15));
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+    }
+
+    .overlay h3 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #ffd700;
+      font-weight: 700;
+    }
+
+    .overlay p {
+      color: #ddd;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .premium-banner {
+      margin-top: 80px;
+      background:
+      linear-gradient(135deg, #121d39, #0b1024);
+      border-radius: 35px;
+      padding: 70px 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      align-items: center;
+      gap: 40px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .premium-banner::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: rgba(255,215,0,0.07);
+      border-radius: 50%;
+      top: -200px;
+      right: -150px;
+    }
+
+    .premium-banner h2 {
+      font-size: 52px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .premium-banner h2 span {
+      color: #ffd700;
+    }
+
+    .premium-banner p {
+      line-height: 1.8;
+      color: #ddd;
+      margin-bottom: 30px;
+    }
+
+    .premium-banner img {
+      width: 100%;
+      border-radius: 28px;
+      object-fit: cover;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .stats {
+      margin-top: 90px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .stat-box {
+      background: #10182d;
+      padding: 35px;
+      border-radius: 24px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: 0.3s;
+    }
+
+    .stat-box:hover {
+      background: #15213f;
+      transform: translateY(-8px);
+    }
+
+    .stat-box h3 {
+      font-size: 42px;
+      color: #ffd700;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      padding: 60px 7%;
+      background: #03050e;
+      text-align: center;
+      margin-top: 70px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    footer h2 {
+      color: #ffd700;
+      margin-bottom: 15px;
+      font-size: 34px;
+    }
+
+    footer p {
+      color: #aaa;
+      line-height: 1.7;
+    }
+
+    @media(max-width: 900px) {
+      .hero h1 {
+        font-size: 52px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .premium-banner h2 {
+        font-size: 38px;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .section-title h2 {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">FFAWONET PLUS</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#premium">Premium</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>THE FUTURE OF <span>CHRISTIAN STREAMING</span></h1>
+
+    <p>
+      FFAWONET PLUS delivers a premium Christian entertainment experience with live church services,
+      inspiring podcasts, sports, documentaries, worship content, and family-friendly streaming — all in one powerful IPTV platform.
+    </p>
+
+    <div class="buttons">
+      <a href="#categories" class="btn primary">Explore Platform</a>
+      <a href="#premium" class="btn secondary">Watch Live</a>
+    </div>
+  </div>
+</section>
+
+<section id="categories">
+  <div class="section-title">
+    <h2>Entertainment Categories</h2>
+    <p>Beautifully curated Christian and family entertainment experiences.</p>
+  </div>
+
+  <div class="categories">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=1200&auto=format&fit=crop" alt="Live Stream">
+      <div class="overlay">
+        <h3>LIVE STREAM</h3>
+        <p>Watch conferences, church services, crusades, worship nights and global Christian events in real time.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1200&auto=format&fit=crop" alt="VOD">
+      <div class="overlay">
+        <h3>VOD</h3>
+        <p>Enjoy a rich library of on-demand Christian movies, teachings, worship sessions and inspirational content.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=1200&auto=format&fit=crop" alt="Podcasts">
+      <div class="overlay">
+        <h3>PODCASTS</h3>
+        <p>Listen to spirit-filled discussions, testimonies, leadership talks and life-changing audio sessions.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1516280906200-8d2ff6c4a8d7?q=80&w=1200&auto=format&fit=crop" alt="Prime Radio">
+      <div class="overlay">
+        <h3>PRIME RADIO</h3>
+        <p>24/7 gospel radio with worship music, preaching, Christian talk shows and uplifting broadcasts.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="FFAWONET LIVE">
+      <div class="overlay">
+        <h3>FFAWONET LIVE</h3>
+        <p>Exclusive live coverage from FFAWONET events, productions, worship experiences and ministry updates.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1547347298-4074fc3086f0?q=80&w=1200&auto=format&fit=crop" alt="Sports">
+      <div class="overlay">
+        <h3>SPORTS</h3>
+        <p>Follow selected sports coverage, youth competitions and family-safe sporting entertainment.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="premium">
+  <div class="premium-banner">
+
+    <div>
+      <h2>EXPERIENCE <span>PREMIUM IPTV</span></h2>
+
+      <p>
+        Stream across Smart TVs, mobile phones, tablets, and computers with ultra-fast playback,
+        cinematic visuals, beautiful user experience and secure Christian streaming technology.
+      </p>
+
+      <a href="#" class="btn primary">Get Started</a>
+    </div>
+
+    <div>
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1400&auto=format&fit=crop" alt="Streaming Platform">
+    </div>
+
+  </div>
+
+  <div class="stats">
+
+    <div class="stat-box">
+      <h3>24/7</h3>
+      <p>Streaming Access</p>
+    </div>
+
+    <div class="stat-box">
+      <h3>HD+</h3>
+      <p>Ultra Quality Playback</p>
+    </div>
+
+    <div class="stat-box">
+      <h3>Multi</h3>
+      <p>Device Support</p>
+    </div>
+
+    <div class="stat-box">
+      <h3>Live</h3>
+      <p>Events & Broadcasts</p>
+    </div>
+
+  </div>
+</section>
+
+<footer id="contact">
+  <h2>FFAWONET PLUS</h2>
+  <p>
+    Faith • Worship • Entertainment • Inspiration
+    <br><br>
+    The next generation Christian IPTV platform.
+  </p>
+
+  <br>
+
+  <p>© 2026 FFAWONET PLUS. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
